@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up - ResQHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #ffcccc, #fff0f0);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-container {
+      max-width: 450px;
+      margin: 80px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .form-title {
+      font-weight: bold;
+      color: #dc3545;
+    }
+
+    .btn-danger {
+      width: 100%;
+      border-radius: 50px;
+    }
+
+    .form-text a {
+      text-decoration: none;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 0.9rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h3 class="text-center form-title mb-4">Create Your ResQHub Account</h3>
+    <form id="signupForm" onsubmit="return validateSignupForm()">
+      <div class="mb-3">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="name">
+        <div id="nameError" class="error-message">Please enter your name.</div>
+      </div>
+      <div class="mb-3">
+        <label for="emailSignup" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="emailSignup">
+        <div id="emailSignupError" class="error-message">Please enter a valid email.</div>
+      </div>
+      <div class="mb-3">
+        <label for="passwordSignup" class="form-label">Password</label>
+        <input type="password" class="form-control" id="passwordSignup">
+        <div id="passwordSignupError" class="error-message">Please enter a password.</div>
+      </div>
+      <div class="mb-3">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="confirmPassword">
+        <div id="confirmError" class="error-message">Passwords do not match.</div>
+      </div>
+      <button type="submit" class="btn btn-danger mt-3">Sign Up</button>
+      <div class="form-text text-center mt-3">
+        Already have an account? <a href="login.html" class="text-danger">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function validateSignupForm() {
+      let valid = true;
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("emailSignup").value.trim();
+      const password = document.getElementById("passwordSignup").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      // Reset errors
+      document.getElementById("nameError").style.display = "none";
+      document.getElementById("emailSignupError").style.display = "none";
+      document.getElementById("passwordSignupError").style.display = "none";
+      document.getElementById("confirmError").style.display = "none";
+
+      if (name === '') {
+        document.getElementById("nameError").style.display = "block";
+        valid = false;
+      }
+
+      if (!email || !email.includes('@')) {
+        document.getElementById("emailSignupError").style.display = "block";
+        valid = false;
+      }
+
+      if (password === '') {
+        document.getElementById("passwordSignupError").style.display = "block";
+        valid = false;
+      }
+
+      if (password !== confirmPassword) {
+        document.getElementById("confirmError").style.display = "block";
+        valid = false;
+      }
+
+      return valid;
+    }
+  </script>
+</body>
+</html>

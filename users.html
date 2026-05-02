@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResQHub – Users</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body { background-color: #f8f9fa; }
+    .container { max-width: 960px; margin-top: 40px; }
+    .card { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2 class="text-center mb-4">👥 Registered Users</h2>
+
+  <div class="card p-4 mb-4">
+    <h5>Add New User</h5>
+    <form id="userForm">
+      <div class="row g-2">
+        <div class="col-md-4">
+          <input type="text" class="form-control" placeholder="Full Name" id="name" required />
+        </div>
+        <div class="col-md-4">
+          <input type="email" class="form-control" placeholder="Email" id="email" required />
+        </div>
+        <div class="col-md-4">
+          <button type="submit" class="btn btn-danger w-100">Add User</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="card p-4">
+    <h5>User List</h5>
+    <table class="table table-bordered table-striped mt-3" id="userTable">
+      <thead class="table-danger">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>🗑️</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  // Load users from localStorage
+  function loadUsers() {
+    const users = JSON.parse(localStorage.getItem("resqhub_users")) || [];
+    const table = document.querySelector("#userTable tbody");
+    table.innerHTML = "";
+
+    users.forEach((user, index) => {
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${index + 1}</td>
+        <td>${user.name}</td>
+        <td>${user.email}</td>
+        <td><button class="btn btn-sm btn-danger" onclick="deleteUser(${index})">Delete</button></td>
+      `;
+
+      table.appendChild(row);
+    });
+  }
+
+  function deleteUser(index) {
+    const users = JSON.parse(localStorage.getItem("resqhub_users")) || [];
+    users.splice(index, 1);
+    localStorage.setItem("resqhub_users", JSON.stringify(users));
+    loadUsers();
+  }
+
+  document.getElementById("userForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    if (!name || !email) return;
+
+    const users = JSON.parse(localStorage.getItem("resqhub_users")) || [];
+    users.push({ name, email });
+    localStorage.setItem("resqhub_users", JSON.stringify(users));
+
+    document.getElementById("userForm").reset();
+    loadUsers();
+  });
+
+  // Initial load
+  loadUsers();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ResQHub – Request Status</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .section-title {
+      text-align: center;
+      color: #dc3545;
+      font-weight: bold;
+      margin-top: 30px;
+    }
+
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    .badge-pending {
+      background-color: #ffc107;
+      color: #000;
+    }
+
+    .badge-accepted {
+      background-color: #28a745;
+    }
+
+    .card-title {
+      color: #dc3545;
+    }
+
+    .container {
+      padding-bottom: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <h2 class="section-title">📊 Emergency Request Status</h2>
+
+    <div class="row mt-4" id="statusContainer">
+      <!-- Requests will be loaded here -->
+    </div>
+  </div>
+
+  <script>
+    window.onload = function () {
+      const statusContainer = document.getElementById("statusContainer");
+      const requests = JSON.parse(localStorage.getItem("resqhub_requests")) || [];
+
+      if (requests.length === 0) {
+        statusContainer.innerHTML = `<p class="text-center text-muted">No requests found.</p>`;
+        return;
+      }
+
+      requests.forEach(req => {
+        const status = req.status || 'Pending';
+        const helper = req.helper || 'Not assigned yet';
+        const eta = req.eta || 'N/A';
+
+        const badgeClass = status.toLowerCase() === 'accepted' ? 'badge-accepted' : 'badge-pending';
+        const card = `
+          <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card p-3 h-100">
+              <h5 class="card-title">${req.types ? req.types.join(", ") : "Request"}</h5>
+              <span class="badge ${badgeClass} mb-2">${status}</span>
+              <p><strong>Location:</strong> ${req.location}</p>
+              <p><strong>Details:</strong> ${req.details}</p>
+              <p><strong>Contact:</strong> ${req.contact}</p>
+              <p><strong>Submitted:</strong> ${new Date(req.timestamp).toLocaleString()}</p>
+              <hr>
+              <p><strong>Helper:</strong> ${typeof helper === 'object' ? helper.name + " (" + helper.contact + ")" : helper}</p>
+              <p><strong>Estimated Time:</strong> ${eta}</p>
+            </div>
+          </div>
+        `;
+        statusContainer.insertAdjacentHTML("beforeend", card);
+      });
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
